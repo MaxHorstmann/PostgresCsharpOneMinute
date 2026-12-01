@@ -1,7 +1,7 @@
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSingleton(NpgsqlDataSource.Create(builder.Configuration.GetConnectionString("Default")!));
+builder.Services.AddSingleton(sp => NpgsqlDataSource.Create(builder.Configuration.GetConnectionString("Default")!));
 var app = builder.Build();
 
 await app.Services.GetRequiredService<NpgsqlDataSource>()
