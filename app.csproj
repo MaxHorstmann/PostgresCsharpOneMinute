@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.*" />
     <PackageReference Include="Npgsql" Version="10.*" />
   </ItemGroup>
 </Project>
