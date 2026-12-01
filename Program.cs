@@ -5,7 +5,7 @@ builder.Services.AddSingleton(NpgsqlDataSource.Create(builder.Configuration.GetC
 var app = builder.Build();
 
 await app.Services.GetRequiredService<NpgsqlDataSource>()
-    .CreateCommand("create table if not exists items(id serial primary key, name text not null)")
+    .CreateCommand("create table if not exists items(id int generated always as identity primary key, name text not null)")
     .ExecuteNonQueryAsync();
 
 app.MapGet("/items", GetItems);
